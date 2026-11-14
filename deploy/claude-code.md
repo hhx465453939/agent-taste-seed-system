@@ -16,15 +16,16 @@ git clone https://github.com/hhx465453939/agent-taste-seed-system.git
 bash agent-taste-seed-system/deploy/install-claude-skill.sh
 ```
 
-脚本做的事：建 `~/.claude/skills/taste/` → 拷入 `SKILL.md`（来自仓库根 `SKILL.md`）→ `references/` 整目录覆盖拷贝（art-seeds 总库 + moods/ + code-genes/ + chapters/ 四层全量，重装前预清理三个子目录）。已装过会先备份旧种子库（含风味日志）再覆盖。
+脚本做的事：建 `~/.claude/skills/taste/` → 拷入 `SKILL.md`（来自仓库根 `SKILL.md`）、`TASTE.md`、`profiles/`（seedbrain 检索配置）→ `references/` 整目录覆盖拷贝（art-seeds 总库 + moods/ + code-genes/ + chapters/ 四层全量，重装前预清理三个子目录）。已装过会先备份旧种子库（含风味日志）再覆盖。
 
 ## 方式 B：手动（在本仓库根目录执行）
 
 ```bash
 SKILL_ROOT="$HOME/.claude/skills/taste"
-mkdir -p "$SKILL_ROOT/references"
+mkdir -p "$SKILL_ROOT/references" "$SKILL_ROOT/profiles"
 cp SKILL.md "$SKILL_ROOT/SKILL.md"
 cp TASTE.md "$SKILL_ROOT/TASTE.md"
+cp profiles/*.json "$SKILL_ROOT/profiles/"      # 漏了它 seedbrain 找不到 profile，选种必失败
 cp -R references/. "$SKILL_ROOT/references/"   # 整目录覆盖拷贝，四层全量
 ```
 
@@ -52,6 +53,10 @@ test -r "$SKILL_ROOT/references/art-seeds.md" && echo "L1 OK"
 test -d "$SKILL_ROOT/references/moods"        && echo "L2a OK"
 test -d "$SKILL_ROOT/references/code-genes"   && echo "L2b OK"
 test -d "$SKILL_ROOT/references/chapters"     && echo "L2c OK"
+test -r "$SKILL_ROOT/profiles/taste.json"     && echo "PROFILE OK"
+
+# 端到端（需已装 seedbrain 引擎）：profile 能解析种子库
+(cd "$SKILL_ROOT" && seedbrain match "赛博霓虹风格的长图" --profile profiles/taste.json >/dev/null && echo "MATCH OK")
 ```
 
 新开一个 Claude Code 会话，说「给我做一张 XX 主题的海报」。合格表现：

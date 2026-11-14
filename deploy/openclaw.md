@@ -14,11 +14,13 @@
 cd /path/to/agent-taste-seed-system   # 仓库根（clone 出来的目录）
 WS=/path/to/workspace                 # ← 改成你的 OpenClaw workspace 根
 
-mkdir -p "$WS/skills/taste/references"
+mkdir -p "$WS/skills/taste/references" "$WS/skills/taste/profiles"
 
 # 决策层文档随 skill 走（TASTE 属能力部件，不属人格部件）
 cp TASTE.md "$WS/skills/taste/TASTE.md"
 cp SKILL.md "$WS/skills/taste/SKILL.md"
+# 检索层配置也随 skill 走：漏了它 seedbrain 找不到 profile，选种必失败
+cp profiles/*.json "$WS/skills/taste/profiles/"
 
 # 旧部署且 skill 内 art-seeds.md 末尾已有风味日志时，先备份再覆盖：
 cp -n "$WS/skills/taste/references/art-seeds.md" \
@@ -33,6 +35,8 @@ cp -R references/. "$WS/skills/taste/references/"
 ```
 <workspace>/skills/taste/SKILL.md         审美 OS（决策层 + 四层路由）
 <workspace>/skills/taste/TASTE.md         审美 OS 文档版
+<workspace>/skills/taste/profiles/
+    └── taste.json                      seedbrain 检索配置（相对 skill 根寻址）
 <workspace>/skills/taste/references/
     ├── art-seeds.md                      L1 总库速查（末尾记风味日志）
     ├── moods/                            L2a 情绪档 ×10
@@ -62,9 +66,10 @@ if [ -f "$OLD/art-seeds.md" ] && [ ! -f "$NEW/references/art-seeds.md" ]; then
   echo "📦 已迁移风味日志 → $NEW/references/art-seeds.md"
 fi
 
-# 2) 补装四层全库（在仓库根执行）
-mkdir -p "$NEW/references"
+# 2) 补装四层全库 + 检索配置（在仓库根执行）
+mkdir -p "$NEW/references" "$NEW/profiles"
 cp TASTE.md "$NEW/TASTE.md"; cp SKILL.md "$NEW/SKILL.md"
+cp profiles/*.json "$NEW/profiles/"
 cp -R references/. "$NEW/references/"
 
 # 3) 清理旧落点（含旧的 workspace 根 TASTE.md）
@@ -80,6 +85,10 @@ test -r "$WS/skills/taste/references/art-seeds.md" && echo "L1 OK"
 test -d "$WS/skills/taste/references/moods"        && echo "L2a OK"
 test -d "$WS/skills/taste/references/code-genes"   && echo "L2b OK"
 test -d "$WS/skills/taste/references/chapters"     && echo "L2c OK"
+test -r "$WS/skills/taste/profiles/taste.json"     && echo "PROFILE OK"
+
+# 端到端（需已装 seedbrain 引擎）：profile 能解析种子库
+(cd "$WS/skills/taste" && seedbrain match "赛博霓虹风格的长图" --profile profiles/taste.json >/dev/null && echo "MATCH OK")
 
 # 免疫性证明：把 workspace 整体挪走后，种子库仍可读
 mv "$WS" "$WS.moved" \

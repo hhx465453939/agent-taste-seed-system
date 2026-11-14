@@ -14,6 +14,9 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# 质检闸门的运行日志（W4 要求落盘留痕，但属本机产物，不入库）
+*.log
+
 # 字体源原料（42MB），仓库只带子集
 /tmp-fonts/
 
@@ -21,6 +24,11 @@ __pycache__/
 # 派生索引（SEED-INDEX.md / seed-index.jsonl）**要入库**：agent 不跑脚本也能读全景。
 # 但「谁用过什么」是本地历史，提交会让每次 pick 都产生噪声 diff。
 /references/.seed-usage.json
+
+# ── 本机排查留痕（本地草稿，不入库）───────────────────────
+# agent 的修复留痕 / 临时证据放这里；属本机调试产物，不随开源包发布。
+# 正式变更档案请走 docs/changes/（只增不改）。
+/.debug/
 
 # wrangler files
 # ⚠️ 本仓库的部署配置以 `wrangler.toml` 为准。

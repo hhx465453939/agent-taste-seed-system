@@ -32,9 +32,10 @@ git clone https://github.com/hhx465453939/agent-taste-seed-system.git ~/agent-ta
 
 ```bash
 SKILL_ROOT="$HOME/.codex/skills/taste"        # ← 换成上表里你那一行的 skill 根
-mkdir -p "$SKILL_ROOT/references"
+mkdir -p "$SKILL_ROOT/references" "$SKILL_ROOT/profiles"
 cp ~/agent-taste-seed-system/SKILL.md "$SKILL_ROOT/SKILL.md"
 cp ~/agent-taste-seed-system/TASTE.md           "$SKILL_ROOT/TASTE.md"
+cp ~/agent-taste-seed-system/profiles/*.json    "$SKILL_ROOT/profiles/"      # 漏了它 seedbrain 找不到 profile
 cp -R ~/agent-taste-seed-system/references/.    "$SKILL_ROOT/references/"   # 四层全量
 ```
 
@@ -95,4 +96,8 @@ test -r "$SKILL_ROOT/references/art-seeds.md" && echo "L1 OK"
 test -d "$SKILL_ROOT/references/moods"        && echo "L2a OK"
 test -d "$SKILL_ROOT/references/code-genes"   && echo "L2b OK"
 test -d "$SKILL_ROOT/references/chapters"     && echo "L2c OK"
+test -r "$SKILL_ROOT/profiles/taste.json"     && echo "PROFILE OK"
+
+# 端到端（需已装 seedbrain 引擎）：profile 能解析种子库
+(cd "$SKILL_ROOT" && seedbrain match "赛博霓虹风格的长图" --profile profiles/taste.json >/dev/null && echo "MATCH OK")
 ```
