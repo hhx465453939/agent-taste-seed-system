@@ -20,7 +20,7 @@
 
 **它不给你形容词，给你 250+ 艺术家和风格运动**——先拆成五个基因位（**色彩 × 光线 × 笔触 × 构图 × 情绪**），再翻译成可执行参数（CSS 变量 / 提示词关键词 / 版式规则）与像素级断言，于是「品味」第一次变成可以回归测试的东西。
 
-<sub>**v3.0.0** · 2026-10-24（再许可为 CC BY 4.0）· 旧名 `agent-taste-seed-system` · [仓库](https://github.com/hhx465453939/agent-taste-seed-system) · [许可](LICENSE)：文本 **CC BY 4.0** / 代码 **MIT** / 字体 **OFL–Apache** —— 可商用，无 NonCommercial 条款。<br>来源：《艺术风格百科大全》（24 章 250+ 艺术家/风格）→ 提炼为可执行的审美决策体系 · 样本墙源码：[`demos/index.html`](demos/index.html)</sub>
+<sub>**v3.1.0** · 2026-12-13 · 旧名 `agent-taste-seed-system` · [仓库](https://github.com/hhx465453939/agent-taste-seed-system) · [许可](LICENSE)：文本 **CC BY 4.0** / 代码 **MIT** / 字体 **OFL–Apache** —— 可商用，无 NonCommercial 条款。<br>来源：《艺术风格百科大全》（24 章 250+ 艺术家/风格）→ 提炼为可执行的审美决策体系 · 样本墙源码：[`demos/index.html`](demos/index.html)</sub>
 
 <p align="center">
   <a href="https://taste.hxalex.com"><img src="demos/_assets/shots/01-cyber-neon.webp" width="24%" alt="赛博霓虹"></a>

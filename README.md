@@ -20,7 +20,7 @@ It fixes the one thing nearly every model gets wrong: the **default AI aesthetic
 
 **Instead of adjectives, it hands the agent 250+ artists and style movements**, distilled into five gene loci — **colour × light × brushwork × composition × emotion** — and then into executable parameters (CSS variables, prompt keywords, layout rules) plus pixel-level assertions that make taste regression-testable.
 
-<sub>**v3.0.0** · 2026-10-24 · formerly `agent-taste-seed-system` · [repository](https://github.com/hhx465453939/agent-taste-seed-system) · [license](LICENSE): text **CC BY 4.0** / code **MIT** / fonts **OFL–Apache** — commercial use allowed, no NonCommercial clause.<br>Source: *Encyclopedia of Art Styles* (24 chapters, 250+ artists) reworked into an executable decision system · gallery source: [`demos/index.html`](demos/index.html)</sub>
+<sub>**v3.1.0** · 2026-12-13 · formerly `agent-taste-seed-system` · [repository](https://github.com/hhx465453939/agent-taste-seed-system) · [license](LICENSE): text **CC BY 4.0** / code **MIT** / fonts **OFL–Apache** — commercial use allowed, no NonCommercial clause.<br>Source: *Encyclopedia of Art Styles* (24 chapters, 250+ artists) reworked into an executable decision system · gallery source: [`demos/index.html`](demos/index.html)</sub>
 
 <p align="center">
   <a href="https://taste.hxalex.com"><img src="demos/_assets/shots/01-cyber-neon.webp" width="24%" alt="Cyber neon"></a>

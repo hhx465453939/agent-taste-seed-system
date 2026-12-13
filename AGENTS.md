@@ -164,12 +164,14 @@ scope: 受影响的模块名，如 i18n / seed-brain / license / demos / ci
 | `CHANGELOG.md` | `## vX.Y.Z · YYYY-MM-DD` | 人读；Release notes 的来源 |
 | `AGENTS.md` 本节 | 最近发布记录 | 维护者与 agent 读的现状 |
 
+> 最近发布：**v3.1.0**（2026-12-13）—— Antigravity 按需轻约束插件（`taste-muse`）、在线样本墙落地页（`taste.hxalex.com`）与三份部署文档 `profiles/` 修复。
+
 自检（四条必须同号）：
 
 ```bash
 grep -m1 '^version:' CITATION.cff
-grep -m1 'Version \*\*v' README.md
-grep -m1 '版本：\*\*v' README.zh-CN.md
+grep -m1 '\*\*v[0-9]' README.md
+grep -m1 '\*\*v[0-9]' README.zh-CN.md
 grep -m1 '^## v' CHANGELOG.md
 ```
 

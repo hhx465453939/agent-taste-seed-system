@@ -1,6 +1,6 @@
 # Changelog
 
-## 未发布
+## v3.1.0 · 2026-12-13
 
 ### Antigravity 专属按需轻约束插件（`taste-muse`）
 
@@ -9,7 +9,7 @@
 - **物理隔离**：装入 `~/.gemini/config/plugins/taste-muse/`，零改动 `~/.gemini/GEMINI.md`（规避 24KB 截断上限），也不碰 `~/.gemini/config/skills/`（与共享 `~/.claude/skills/taste/` 的 Claude Code 等其他 agent 互不干扰）。
 - 双语 README（`README.md` / `README.zh-CN.md`）与 `AGENT-INJECTION.md` 同步补齐 Antigravity 落点表、一键部署指令与手动部署入口。
 
-### 演示页：从「样本墙」扩成对外落地页
+### 演示页与门面：从「样本墙」扩成对外落地页（`taste.hxalex.com`）
 
 - `demos/index.html` 新增：项目定位句 + 指标条（374 粒种子 / 250+ 艺术家 /
   24 章 / 12 基因卡 / 10 情绪档 / 内容 CC BY 4.0 · 代码 MIT）、
@@ -19,10 +19,13 @@
 - **修掉页面原有的移动端缺陷**：`.foot-grid` 与新增 `.agents` 改用 `minmax(0,1fr)`
   （`1fr` 的 min-content 会被长命令撑破），长命令 `pre` 允许换行，新增 `≤640px` 断点。
   实测 320–1600px 均无横向溢出（手机 QQ 是主要入口，不能横向滚动）。
-- `demos/.assetsignore`：部署时排除 `_src/` 与 `README.md`，站点只留静态产物。
-- 双语 README 首屏新增一行醒目的在线样本墙链接（`taste.hxalex.com`）：
-  原来指向 `demos/index.html` 的相对链接在 GitHub 上点开只能看到 HTML 源码，
-  不是渲染后的页面；现在该行改为指向**源码**，线上入口独立提出。
+- `demos/.assetsignore`、分享缩略图与 `wrangler.toml`：线上站点只留静态产物，支持部署到 `taste.hxalex.com`。
+- 用项目自己的美学大脑自举重做双语 README 门面首屏（定标 GitHub 实际显示宽度、首屏直达 `taste.hxalex.com`），并将自举案例与两条踩坑记入 [`references/ART-SEEDS-LOG.md`](references/ART-SEEDS-LOG.md)。
+
+### 部署修复与仓库治理
+
+- **修复三份部署文档手装缺 `profiles/`**：`deploy/claude-code.md`、`deploy/generic-agents.md`、`deploy/openclaw.md` 补装 `profiles/*.json` 并新增 `PROFILE OK` / `MATCH OK` 端到端验证断言，消除手装后 `seedbrain match` 找不到 profile 的失败。
+- 版本治理写入 `AGENTS.md` / `CLAUDE.md`（五处版本号同步 + 手动发版 + 许可耦合面）。
 
 ## v3.0.0 · 2026-10-24
 
