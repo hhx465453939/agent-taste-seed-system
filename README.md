@@ -14,7 +14,7 @@
 
 ### ▶︎ [**Live gallery — 12 real rendered pages: taste.hxalex.com**](https://taste.hxalex.com)
 
-A portable **aesthetic operating system** and **art-style seed library** for AI agents — Claude Code, Codex, OpenClaw, pi, workbuddy, codebuddy, Trae, Qoder, hermas, or anything else that can read files.
+A portable **aesthetic operating system** and **art-style seed library** for AI agents — Claude Code, Antigravity, Codex, OpenClaw, pi, workbuddy, codebuddy, Trae, Qoder, hermas, or anything else that can read files.
 
 It fixes the one thing nearly every model gets wrong: the **default AI aesthetic** — centred headline, three evenly spaced cards, purple gradient, generic rounded corners.
 
@@ -42,6 +42,7 @@ Putting it inside `skills/` works because `skills/` means "this agent's capabili
 | Agent | Skill root | Seed library location |
 |---|---|---|
 | Claude Code | `~/.claude/skills/` | `~/.claude/skills/taste/references/art-seeds.md` |
+| Antigravity (lightweight plugin) | `~/.gemini/config/plugins/taste-muse/skills/` | `~/.gemini/config/plugins/taste-muse/skills/taste-muse/references/art-seeds.md` |
 | Codex | `~/.codex/skills/` | `~/.codex/skills/taste/references/art-seeds.md` |
 | OpenClaw | `<workspace>/skills/` | `<workspace>/skills/taste/references/art-seeds.md` |
 | pi / Kimi | `~/.agents/skills/` (a symlink to `~/.claude/skills` on this machine) | `<agents skill root>/taste/references/art-seeds.md` |
@@ -119,6 +120,29 @@ Steps:
    of the global rule file (e.g. ~/.codex/AGENTS.md). Skip if a section with the same heading already exists.
 3. Report back: where the seed library landed, which rule file you modified, how many lines you appended,
    and how you will run the workflow (emotion → genes → parameters → self-check → log) on the next visual task.
+```
+
+### 🪶 Antigravity (on-demand lightweight plugin · keeps Gemini's native creativity)
+
+```text
+Install the Antigravity-adapted lightweight plugin "taste-muse" from "Aesthetic Brain" (aesthetic-brain).
+
+Repository: https://github.com/hhx465453939/agent-taste-seed-system
+
+Why a separate plugin: Antigravity / Gemini already has strong native visual taste. Instead of forcing the
+strict 6-step guardrail on every task, this installs an on-demand art-style reference palette as an isolated
+native Antigravity plugin — leaving ~/.gemini/GEMINI.md and any shared ~/.claude/skills/taste untouched.
+
+Steps:
+1. git clone https://github.com/hhx465453939/agent-taste-seed-system.git ~/agent-taste-seed-system
+   (run git pull if it already exists)
+2. bash ~/agent-taste-seed-system/deploy/install-antigravity-plugin.sh
+   (installs ~/.gemini/config/plugins/taste-muse/ with plugin.json, a 3-line unbind rule in rules/AGENTS.md,
+    the low-constraint taste-muse SKILL.md, profiles/taste.json, and all four seed layers under references/.
+    Pass --no-rules if you want a pure skill with no rules/AGENTS.md.)
+3. Do NOT edit ~/.gemini/GEMINI.md and do NOT overwrite ~/.gemini/config/skills/taste.
+4. Verify the installed files and seedbrain match, then report back the install path and management link
+   (customization://taste-muse).
 ```
 
 ### 🧩 Trae / Qoder / pi / workbuddy / codebuddy / hermas and other agents (generic)
@@ -373,8 +397,9 @@ Deployment does not need it: the `deploy/` scripts only move `references/` and `
 
 | Your agent | Approach | Docs |
 |-----------|----------|------|
-| **Claude Code** | skill + thin injection into CLAUDE.md (one-shot script) | [`deploy/claude-code.md`](deploy/claude-code.md) |
-| **OpenClaw** | install inside the skill (`<workspace>/skills/taste/`) + SOUL/AGENTS injection | [`deploy/openclaw.md`](deploy/openclaw.md) |
+| **Claude Code** | skill + thin injection into CLAUDE.md (one-shot script) | [`deploy/claude-code.md`](deploy/claude-code.md) — *Chinese* |
+| **Antigravity (on-demand plugin)** | isolated local plugin (`~/.gemini/config/plugins/taste-muse/`), zero `GEMINI.md` edits, low-constraint reference mode | [`deploy/antigravity.md`](deploy/antigravity.md) — *Chinese* |
+| **OpenClaw** | install inside the skill (`<workspace>/skills/taste/`) + SOUL/AGENTS injection | [`deploy/openclaw.md`](deploy/openclaw.md) — *Chinese* |
 | **Codex / agents with a skill mechanism** | install into a skill directory such as `~/.codex/skills/taste/` + thin injection into the global rule file | [`deploy/generic-agents.md`](deploy/generic-agents.md) |
 | **pi / workbuddy / codebuddy / Trae / Qoder / hermas** (no skill mechanism) | thin injection into the global rule file + seed library stays in the repo clone | [`deploy/generic-agents.md`](deploy/generic-agents.md) |
 | Generic chatbot (no file mechanism) | paste the injection prompt into the system prompt | [`deploy/generic-agents.md`](deploy/generic-agents.md) |

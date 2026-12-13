@@ -47,6 +47,7 @@
 | 智能体类型 | 接入方式 |
 |-----------|---------|
 | Claude Code | 走 skill 方案：[`deploy/claude-code.md`](deploy/claude-code.md) 一键脚本装 `~/.claude/skills/taste/references/` + CLAUDE.md 薄注入 |
+| Antigravity（强模型按需版） | 走独立本地插件方案：[`deploy/antigravity.md`](deploy/antigravity.md) 一键脚本装 `~/.gemini/config/plugins/taste-muse/`，零全局注入，默认保留 Gemini 原生创造力、条件化按需查阅种子库 |
 | OpenClaw 等 workspace 型（有 AGENTS.md/SOUL.md 机制 + `skills/` 目录） | 种子库装进 `<workspace>/skills/taste/references/`（`cp -R references/. <workspace>/skills/taste/references/`），决策层 `TASTE.md` 与 skill 文件一并放 `<workspace>/skills/taste/`；上述提示词并入 AGENTS.md 或 SOUL.md。详见 [`deploy/openclaw.md`](deploy/openclaw.md) |
 | Codex / 其他有 skill 机制的 agent | 种子库装进该 agent 的 skill 目录（如 `~/.codex/skills/taste/references/`），薄注入片段贴进全局规则文件。详见 [`deploy/generic-agents.md`](deploy/generic-agents.md) 情形 A |
 | pi / workbuddy / codebuddy / Trae / Qoder / hermas（无 skill 机制，只有全局规则文件） | clone 本仓库到主目录固定路径（如 `~/agent-taste-seed-system/`，**不得位于任何 workspace 内**），用 clone 绝对路径引用种子库；薄注入片段贴进全局规则文件。详见 [`deploy/generic-agents.md`](deploy/generic-agents.md) 情形 A |

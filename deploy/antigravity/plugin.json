@@ -1,0 +1,12 @@
+{
+  "name": "taste-muse",
+  "displayName": "Taste Muse (Aesthetic Reference)",
+  "version": "1.0.0",
+  "description": "On-demand art-style seed library and visual inspiration palette for Antigravity / Gemini. Keeps native creativity primary and provides 374 art seeds, mood briefs, code-gene cards, and prompt anchors only when needed.",
+  "repository": "https://github.com/hhx465453939/agent-taste-seed-system",
+  "suggestedPrompts": [
+    "用宋画留白或瑞士网格思路，帮我发散 3 套差异化的海报视觉方案",
+    "从美学弹药库检索适合暗黑戏剧感的艺术家光影关键词，写一段生图提示词",
+    "当前网页设计有点偏平庸，借用美学参考库挑 1 个风格锚点做视觉破局"
+  ]
+}

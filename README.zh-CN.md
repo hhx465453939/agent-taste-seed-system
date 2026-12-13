@@ -14,7 +14,7 @@
 
 ### ▶︎ [**在线样本墙 —— 12 张真实渲染页：taste.hxalex.com**](https://taste.hxalex.com)
 
-一套可移植的**「审美操作系统 + 风格种子库」**，让 Claude Code / Codex / OpenClaw / pi / workbuddy / codebuddy / Trae / Qoder / hermas 等任何能读文件的 agent，在视觉创作上摆脱**「AI 味默认审美」**。
+一套可移植的**「审美操作系统 + 风格种子库」**，让 Claude Code / Antigravity / Codex / OpenClaw / pi / workbuddy / codebuddy / Trae / Qoder / hermas 等任何能读文件的 agent，在视觉创作上摆脱**「AI 味默认审美」**。
 
 它修的是几乎所有模型都会犯的那个错：居中的大标题、三张等距卡片、紫色渐变、无意义的圆角。
 
@@ -42,6 +42,7 @@
 | Agent | skill 根 | 种子库落点 |
 |---|---|---|
 | Claude Code | `~/.claude/skills/` | `~/.claude/skills/taste/references/art-seeds.md` |
+| Antigravity（轻量插件版） | `~/.gemini/config/plugins/taste-muse/skills/` | `~/.gemini/config/plugins/taste-muse/skills/taste-muse/references/art-seeds.md` |
 | Codex | `~/.codex/skills/` | `~/.codex/skills/taste/references/art-seeds.md` |
 | OpenClaw | `<workspace>/skills/` | `<workspace>/skills/taste/references/art-seeds.md` |
 | pi / Kimi | `~/.agents/skills/`（本机为 `~/.claude/skills` 符号链接） | `<agents skill 根>/taste/references/art-seeds.md` |
@@ -101,6 +102,23 @@
 1. git clone https://github.com/hhx465453939/agent-taste-seed-system.git ~/agent-taste-seed-system（已存在则 git pull）
 2. 读 ~/agent-taste-seed-system/deploy/generic-agents.md，按「情形 A：有 skill 机制」执行：把四层种子库装进 Codex 的 skill 目录 `~/.codex/skills/taste/references/`（`mkdir -p` + `cp -R references/.`），再把文档中的薄注入片段追加到全局规则文件（如 ~/.codex/AGENTS.md）末尾；已有同名节则跳过
 3. 完成后向我汇报：种子库落点、修改的规则文件、追加的行数，以及下次视觉任务你会如何走「情绪定位→选基因→翻译参数→自检→记档」流程
+```
+
+### 🪶 Antigravity（按需轻约束插件版 · 保留原生创造力）
+
+```text
+请为本机 Antigravity 安装「美学大脑」的按需轻约束插件版（taste-muse）。
+
+仓库：https://github.com/hhx465453939/agent-taste-seed-system
+
+定位说明：Antigravity / Gemini 原生审美与创造力较强，不强制走通用版 taste 的 6 步硬护栏；改为独立本地插件，平时不干预原生创作，只在点名流派、多方案防撞车、初稿破局或需要精准生图关键词 / CSS 参考时按需查阅。
+
+步骤：
+1. git clone https://github.com/hhx465453939/agent-taste-seed-system.git ~/agent-taste-seed-system（已存在则 git pull）
+2. bash ~/agent-taste-seed-system/deploy/install-antigravity-plugin.sh
+   （装入 ~/.gemini/config/plugins/taste-muse/，含 plugin.json、3 行解绑说明 rules/AGENTS.md、轻约束版 taste-muse SKILL.md、profiles/taste.json 与四层全量种子库；若只要纯 Skill 可加 --no-rules）
+3. 不要修改 ~/.gemini/GEMINI.md，也不要覆盖 ~/.gemini/config/skills/taste（保持与 Claude Code 等其他 agent 物理隔离）
+4. 验证文件与 seedbrain match 通过后，向我汇报安装路径与插件管理入口（customization://taste-muse）
 ```
 
 ### 🧩 Trae / Qoder / pi / workbuddy / codebuddy / hermas 等其他 Agent（通用版）
@@ -332,6 +350,7 @@ demos/
 | 你的 Agent | 方式 | 文档 |
 |-----------|------|------|
 | **Claude Code** | skill + CLAUDE.md 薄注入（一键脚本） | [`deploy/claude-code.md`](deploy/claude-code.md) |
+| **Antigravity（按需轻约束版）** | 独立本地插件（`~/.gemini/config/plugins/taste-muse/`），不改 `GEMINI.md`，保留原生创造力 | [`deploy/antigravity.md`](deploy/antigravity.md) |
 | **OpenClaw** | skill 内部放置（`<workspace>/skills/taste/`）+ SOUL/AGENTS 注入 | [`deploy/openclaw.md`](deploy/openclaw.md) |
 | **Codex / 有 skill 机制的 agent** | 装 `~/.codex/skills/taste/` 等 skill 目录 + 全局规则文件薄注入 | [`deploy/generic-agents.md`](deploy/generic-agents.md) |
 | **pi / workbuddy / codebuddy / Trae / Qoder / hermas**（无 skill 机制） | 全局规则文件薄注入 + 种子库留仓库 clone 目录 | [`deploy/generic-agents.md`](deploy/generic-agents.md) |

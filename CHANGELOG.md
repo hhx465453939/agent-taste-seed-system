@@ -2,6 +2,13 @@
 
 ## 未发布
 
+### Antigravity 专属按需轻约束插件（`taste-muse`）
+
+- 新增 [`deploy/antigravity/`](deploy/antigravity/) 插件模板（`plugin.json` + 3 行解绑说明 `rules/AGENTS.md` + 轻约束版 `skills/taste-muse/SKILL.md`）、一键安装脚本 [`deploy/install-antigravity-plugin.sh`](deploy/install-antigravity-plugin.sh)（支持 `--no-rules` 纯 Skill 模式）与部署文档 [`deploy/antigravity.md`](deploy/antigravity.md)。
+- **定位差异**：面向原生审美与创造力较强的 Antigravity / Gemini，把本系统从「必走 6 步硬护栏」翻转为「按需查阅的艺术灵感弹药库」，仅在用户点名流派、多方案防撞车、初稿破局或需要精准生图关键词 / CSS 变量参考时条件化调用。
+- **物理隔离**：装入 `~/.gemini/config/plugins/taste-muse/`，零改动 `~/.gemini/GEMINI.md`（规避 24KB 截断上限），也不碰 `~/.gemini/config/skills/`（与共享 `~/.claude/skills/taste/` 的 Claude Code 等其他 agent 互不干扰）。
+- 双语 README（`README.md` / `README.zh-CN.md`）与 `AGENT-INJECTION.md` 同步补齐 Antigravity 落点表、一键部署指令与手动部署入口。
+
 ### 演示页：从「样本墙」扩成对外落地页
 
 - `demos/index.html` 新增：项目定位句 + 指标条（374 粒种子 / 250+ 艺术家 /
