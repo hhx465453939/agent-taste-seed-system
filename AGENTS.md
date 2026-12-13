@@ -164,7 +164,7 @@ scope: 受影响的模块名，如 i18n / seed-brain / license / demos / ci
 | `CHANGELOG.md` | `## vX.Y.Z · YYYY-MM-DD` | 人读；Release notes 的来源 |
 | `AGENTS.md` 本节 | 最近发布记录 | 维护者与 agent 读的现状 |
 
-> 最近发布：**v3.1.0**（2026-12-13）—— Antigravity 按需轻约束插件（`taste-muse`）、在线样本墙落地页（`taste.hxalex.com`）与三份部署文档 `profiles/` 修复。
+> 最近发布：**v3.2.0**（2026-12-14）—— 确立 Guardrail/Muse 双模式分层与 `/命令` 显式召唤优先，新增跨宿主 Muse 模板与安装脚本，修复 `install-claude-skill.sh` 风味日志备份。
 
 自检（四条必须同号）：
 

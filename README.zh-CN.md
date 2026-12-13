@@ -20,7 +20,7 @@
 
 **它不给你形容词，给你 250+ 艺术家和风格运动**——先拆成五个基因位（**色彩 × 光线 × 笔触 × 构图 × 情绪**），再翻译成可执行参数（CSS 变量 / 提示词关键词 / 版式规则）与像素级断言，于是「品味」第一次变成可以回归测试的东西。
 
-<sub>**v3.1.0** · 2026-12-13 · 旧名 `agent-taste-seed-system` · [仓库](https://github.com/hhx465453939/agent-taste-seed-system) · [许可](LICENSE)：文本 **CC BY 4.0** / 代码 **MIT** / 字体 **OFL–Apache** —— 可商用，无 NonCommercial 条款。<br>来源：《艺术风格百科大全》（24 章 250+ 艺术家/风格）→ 提炼为可执行的审美决策体系 · 样本墙源码：[`demos/index.html`](demos/index.html)</sub>
+<sub>**v3.2.0** · 2026-12-14 · 旧名 `agent-taste-seed-system` · [仓库](https://github.com/hhx465453939/agent-taste-seed-system) · [许可](LICENSE)：文本 **CC BY 4.0** / 代码 **MIT** / 字体 **OFL–Apache** —— 可商用，无 NonCommercial 条款。<br>来源：《艺术风格百科大全》（24 章 250+ 艺术家/风格）→ 提炼为可执行的审美决策体系 · 样本墙源码：[`demos/index.html`](demos/index.html)</sub>
 
 <p align="center">
   <a href="https://taste.hxalex.com"><img src="demos/_assets/shots/01-cyber-neon.webp" width="24%" alt="赛博霓虹"></a>
@@ -49,6 +49,21 @@
 | 无 skill 机制的 agent | 仓库 clone 目录（**不得位于任何 workspace 内**） | `<clone 根>/references/art-seeds.md` |
 
 **引用形式**：skill 内文档一律用**相对 skill 根**的路径（`references/art-seeds.md`、`references/moods/01-…`）；只有 skill 之外的全局规则文件才用绝对路径。
+
+---
+
+## 🧭 模式选型：Guardrail 护栏版 vs Muse 灵感版（推荐 `/命令` 显式召唤）
+
+同一套种子库有两种执行强度，按**模型能力**选，不按偏好选：
+
+| 模式 | 技能 | 适合谁 | 它做什么 |
+|---|---|---|---|
+| **Guardrail 护栏版** | `taste` | DeepSeek / GLM / 开源 harness | 六步流程保下限：不让「AI 味默认审美」漏过去 |
+| **Muse 灵感版** | `taste-muse` | 原生 Claude / GPT / Gemini | 轻约束弹药库拓上限：按需取用，保留原生创造力 |
+
+- 两套可同时安装、互不覆盖：`/taste` 走护栏，`/taste-muse` 走灵感。
+- **推荐显式召唤**：长上下文里，「必须自动调用」这类全局强约束是弱信号——会被稀释，还会打断日常 UI 微调；手打斜杠命令才是当轮强信号。
+- 任意 agent 一键装 Muse：`bash deploy/install-muse-skill.sh --target <skill-root>`（默认 `~/.claude/skills/taste-muse/`，不碰 `taste/`，不改任何全局规则文件）。
 
 ---
 
@@ -355,6 +370,7 @@ demos/
 | **Codex / 有 skill 机制的 agent** | 装 `~/.codex/skills/taste/` 等 skill 目录 + 全局规则文件薄注入 | [`deploy/generic-agents.md`](deploy/generic-agents.md) |
 | **pi / workbuddy / codebuddy / Trae / Qoder / hermas**（无 skill 机制） | 全局规则文件薄注入 + 种子库留仓库 clone 目录 | [`deploy/generic-agents.md`](deploy/generic-agents.md) |
 | 通用 ChatBot（无文件机制） | 系统提示词整段注入 | [`deploy/generic-agents.md`](deploy/generic-agents.md) |
+| **任意 Agent（Muse 灵感版 · 旗舰模型）** | 跨宿主轻约束弹药库，与 `taste/` 并存：`bash deploy/install-muse-skill.sh --target <skill-root>` | [`deploy/claude-code.md`](deploy/claude-code.md) · [`deploy/generic-agents.md`](deploy/generic-agents.md) |
 
 ```bash
 # Claude Code 最快路径

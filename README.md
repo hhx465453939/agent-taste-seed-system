@@ -20,7 +20,7 @@ It fixes the one thing nearly every model gets wrong: the **default AI aesthetic
 
 **Instead of adjectives, it hands the agent 250+ artists and style movements**, distilled into five gene loci — **colour × light × brushwork × composition × emotion** — and then into executable parameters (CSS variables, prompt keywords, layout rules) plus pixel-level assertions that make taste regression-testable.
 
-<sub>**v3.1.0** · 2026-12-13 · formerly `agent-taste-seed-system` · [repository](https://github.com/hhx465453939/agent-taste-seed-system) · [license](LICENSE): text **CC BY 4.0** / code **MIT** / fonts **OFL–Apache** — commercial use allowed, no NonCommercial clause.<br>Source: *Encyclopedia of Art Styles* (24 chapters, 250+ artists) reworked into an executable decision system · gallery source: [`demos/index.html`](demos/index.html)</sub>
+<sub>**v3.2.0** · 2026-12-14 · formerly `agent-taste-seed-system` · [repository](https://github.com/hhx465453939/agent-taste-seed-system) · [license](LICENSE): text **CC BY 4.0** / code **MIT** / fonts **OFL–Apache** — commercial use allowed, no NonCommercial clause.<br>Source: *Encyclopedia of Art Styles* (24 chapters, 250+ artists) reworked into an executable decision system · gallery source: [`demos/index.html`](demos/index.html)</sub>
 
 <p align="center">
   <a href="https://taste.hxalex.com"><img src="demos/_assets/shots/01-cyber-neon.webp" width="24%" alt="Cyber neon"></a>
@@ -49,6 +49,21 @@ Putting it inside `skills/` works because `skills/` means "this agent's capabili
 | Agents with no skill mechanism | the repo clone (which **must not** sit inside any workspace) | `<clone root>/references/art-seeds.md` |
 
 **Path convention**: documents inside a skill always use paths **relative to the skill root** (`references/art-seeds.md`, `references/moods/01-…`); only global rule files outside the skill use absolute paths.
+
+---
+
+## 🧭 Mode selection: Guardrail vs. Muse (prefer explicit slash commands)
+
+The same seed library ships in two execution strengths — pick by **model capability**, not by preference:
+
+| Mode | Skill | Best for | What it does |
+|---|---|---|---|
+| **Guardrail** | `taste` | DeepSeek / GLM / open-source harnesses | Six-step process that protects the floor: no default-AI aesthetic slips through |
+| **Muse** | `taste-muse` | native Claude / GPT / Gemini | Low-constraint palette that raises the ceiling: look it up on demand, keep native creativity |
+
+- Both can be installed side by side and neither overwrites the other: `/taste` for the guardrail, `/taste-muse` for inspiration.
+- **Prefer explicit invocation.** In a long context, a "must always auto-invoke" clause in the global rule file is a weak constraint — it gets diluted, and it interrupts routine UI tweaks. A typed slash command is a strong same-turn signal.
+- Install Muse into any agent: `bash deploy/install-muse-skill.sh --target <skill-root>` (defaults to `~/.claude/skills/taste-muse/`, never touches `taste/`, never edits global rule files).
 
 ---
 
@@ -400,9 +415,10 @@ Deployment does not need it: the `deploy/` scripts only move `references/` and `
 | **Claude Code** | skill + thin injection into CLAUDE.md (one-shot script) | [`deploy/claude-code.md`](deploy/claude-code.md) — *Chinese* |
 | **Antigravity (on-demand plugin)** | isolated local plugin (`~/.gemini/config/plugins/taste-muse/`), zero `GEMINI.md` edits, low-constraint reference mode | [`deploy/antigravity.md`](deploy/antigravity.md) — *Chinese* |
 | **OpenClaw** | install inside the skill (`<workspace>/skills/taste/`) + SOUL/AGENTS injection | [`deploy/openclaw.md`](deploy/openclaw.md) — *Chinese* |
-| **Codex / agents with a skill mechanism** | install into a skill directory such as `~/.codex/skills/taste/` + thin injection into the global rule file | [`deploy/generic-agents.md`](deploy/generic-agents.md) |
-| **pi / workbuddy / codebuddy / Trae / Qoder / hermas** (no skill mechanism) | thin injection into the global rule file + seed library stays in the repo clone | [`deploy/generic-agents.md`](deploy/generic-agents.md) |
-| Generic chatbot (no file mechanism) | paste the injection prompt into the system prompt | [`deploy/generic-agents.md`](deploy/generic-agents.md) |
+| **Codex / agents with a skill mechanism** | install into a skill directory such as `~/.codex/skills/taste/` + thin injection into the global rule file | [`deploy/generic-agents.md`](deploy/generic-agents.md) — *Chinese* |
+| **pi / workbuddy / codebuddy / Trae / Qoder / hermas** (no skill mechanism) | thin injection into the global rule file + seed library stays in the repo clone | [`deploy/generic-agents.md`](deploy/generic-agents.md) — *Chinese* |
+| Generic chatbot (no file mechanism) | paste the injection prompt into the system prompt | [`deploy/generic-agents.md`](deploy/generic-agents.md) — *Chinese* |
+| **Any agent (Muse mode, flagship models)** | cross-host low-constraint palette installed beside `taste`: `bash deploy/install-muse-skill.sh --target <skill-root>` | [`deploy/claude-code.md`](deploy/claude-code.md) — *Chinese* · [`deploy/generic-agents.md`](deploy/generic-agents.md) — *Chinese* |
 
 ```bash
 # fastest path for Claude Code

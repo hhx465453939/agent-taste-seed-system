@@ -14,11 +14,17 @@ DST="${HOME}/.claude/skills/taste"
 
 mkdir -p "$DST"
 
-# 重装保护：旧种子库含风味日志，先备份
+# 重装保护：旧种子库与风味日志都可能含用户自记条目，先双双备份（与 install-antigravity-plugin.sh 对齐）
+STAMP="$(date +%Y%m%d-%H%M%S)"
+if [[ -f "$DST/references/ART-SEEDS-LOG.md" ]]; then
+  BAK_LOG="$DST/references/ART-SEEDS-LOG.md.bak-$STAMP"
+  cp "$DST/references/ART-SEEDS-LOG.md" "$BAK_LOG"
+  echo "📦 已备份旧风味日志 → $BAK_LOG"
+fi
 if [[ -f "$DST/references/art-seeds.md" ]]; then
-  BAK="$DST/references/art-seeds.md.bak-$(date +%Y%m%d-%H%M%S)"
-  cp "$DST/references/art-seeds.md" "$BAK"
-  echo "📦 已备份旧种子库（含风味日志）→ $BAK"
+  BAK_L1="$DST/references/art-seeds.md.bak-$STAMP"
+  cp "$DST/references/art-seeds.md" "$BAK_L1"
+  echo "📦 已备份旧种子库（含风味日志）→ $BAK_L1"
 fi
 
 cp "$SRC/SKILL.md" "$DST/SKILL.md"

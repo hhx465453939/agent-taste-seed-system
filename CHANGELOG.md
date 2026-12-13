@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.2.0 · 2026-12-14
+
+### 双模式分层：Guardrail（护栏）vs Muse（灵感）+ `/命令` 优先触发
+
+- **新增跨宿主通用 Muse 模板** [`deploy/muse/SKILL.md`](deploy/muse/SKILL.md) 与一键安装脚本 [`deploy/install-muse-skill.sh`](deploy/install-muse-skill.sh)：默认装到 `~/.claude/skills/taste-muse/`，支持 `--target <skill-root>` 装进任意宿主；只写 `taste-muse/`，不碰兄弟目录 `taste/`，不修改任何全局规则文件，重装前双备份 `ART-SEEDS-LOG.md` 与 `art-seeds.md`。
+- **触发方式与执行强度解耦**：注入片段改为「推荐轻量 `/taste` 显式召唤版 + 可选强触发护栏版」二选一；长上下文下不再依赖「必须自动调用」这类会被注意力稀释的弱约束。
+- **文档齐头并进**：`deploy/{claude-code,generic-agents,openclaw,antigravity}.md`、`AGENT-INJECTION.md`、双语 `README`、双语 `docs/METHODOLOGY.md` 同步补齐「按模型选模式」与 `/taste` / `/taste-muse` 双技能并存口径。
+
+### 安装脚本修复
+
+- [`deploy/install-claude-skill.sh`](deploy/install-claude-skill.sh)：重装保护段原先只备份 `references/art-seeds.md`，会静默覆盖 `references/ART-SEEDS-LOG.md` 里的本地实战风味日志；现改为统一时间戳**同时备份两份**，与 `install-antigravity-plugin.sh` 对齐。
+
 ## v3.1.0 · 2026-12-13
 
 ### Antigravity 专属按需轻约束插件（`taste-muse`）

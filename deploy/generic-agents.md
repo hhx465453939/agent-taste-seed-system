@@ -20,6 +20,30 @@
 
 ---
 
+## 按模型选模式：`taste`（Guardrail 护栏版）vs `taste-muse`（Muse 灵感版）
+
+| 你的模型能力 | 推荐装哪个 | 为什么 |
+|---|---|---|
+| DeepSeek / GLM / 开源 harness 等中小模型 | `taste`（Guardrail 护栏版，默认） | 6 步流程保下限，避免「AI 味默认审美」漏过去 |
+| 原生 Claude / GPT / Gemini 等旗舰模型 | 再加一套 `taste-muse`（Muse 灵感版） | 轻约束弹药库拓上限，日常不走流程 |
+| 两者都要 | 两套并存 | `/taste` 走护栏，`/taste-muse` 走灵感，互不覆盖 |
+
+**一键装 Muse（把 `<skill-root>` 换成你自己那行的 skill 根）**：
+
+```bash
+# 例：装进 Codex 的 skill 目录 → ~/.codex/skills/taste-muse/
+bash ~/agent-taste-seed-system/deploy/install-muse-skill.sh --target ~/.codex/skills
+
+# 装进 OpenClaw workspace → <workspace>/skills/taste-muse/
+bash ~/agent-taste-seed-system/deploy/install-muse-skill.sh --target "<workspace>/skills"
+```
+
+脚本默认落点是 `~/.claude/skills/taste-muse/`；它只写 `taste-muse/`、**不碰兄弟目录 `taste/`**、**不修改任何全局规则文件**，重装前双备份 `ART-SEEDS-LOG.md` 与 `art-seeds.md`。
+
+**触发方式**：长上下文与高智能模型推荐用 `/taste` / `/taste-muse` 显式召唤——全局规则文件只留入口与落点，不再依赖「记住必须自动调用」。
+
+---
+
 ## 情形 A：有 skill 机制（Codex / OpenClaw / pi 等）
 
 1. clone 本仓库到主目录固定路径（不要在 workspace 内）：
@@ -39,7 +63,7 @@ cp ~/agent-taste-seed-system/profiles/*.json    "$SKILL_ROOT/profiles/"      # �
 cp -R ~/agent-taste-seed-system/references/.    "$SKILL_ROOT/references/"   # 四层全量
 ```
 
-3. 把下面薄注入片段贴进全局规则文件（Codex 的 `~/.codex/AGENTS.md`、Trae/Qoder 的 rules、hermas/workbuddy/codebuddy 的全局指令文件等；已有同名节则跳过）：
+3. 把下面薄注入片段贴进全局规则文件（Codex 的 `~/.codex/AGENTS.md`、Trae/Qoder 的 rules、hermas/workbuddy/codebuddy 的全局指令文件等；已有同名节则跳过）。**长上下文与旗舰模型推荐改用 `/taste` / `/taste-muse` 显式召唤**（见上文「按模型选模式」），薄注入只保留触发入口与种子库落点：
 
 ```markdown
 ## 🎨 美学大脑（Taste Seed System）

@@ -153,7 +153,28 @@ Meanwhile [`../../demos/_src/qa_layout.py`](../../demos/_src/qa_layout.py) block
 
 ---
 
-## 7. The boundaries of this method (stated honestly)
+## 7. Model-Tiered Adaptation: Guardrail vs. Muse, and Explicit Slash Invocation
+
+The same seed library needs a different **execution strength** depending on the model's capability — and, in long contexts, a different **activation strategy**. These are two orthogonal axes:
+
+| Axis | Symptom | Fix |
+|---|---|---|
+| **Activation** | A mandatory "always auto-invoke" clause in the global rules gets diluted by long context — writing it down does not mean it gets called — while it also forces routine UI tweaks through the full process | Keep the global injection thin: **prefer explicit `/taste` / `/taste-muse` invocation**, leaving only the entry point and the seed-library location in the rule file |
+| **Execution** | Small and mid-size models need a fixed process to protect the floor; flagship models already have strong native taste, and a rigid process caps the ceiling | **Guardrail (`taste`)** six-step guardrail vs. **Muse (`taste-muse`)** low-constraint palette, chosen by model capability |
+
+**Why a slash command is the more reliable trigger**: in a long context, "you must invoke X" inside the system prompt is a **weak constraint** — it may be read, and it may be buried by the next few dozen turns. An explicitly typed slash command is a **strong, same-turn signal**: it needs no memory, and it cannot misfire on changes that have nothing to do with aesthetics.
+
+**How to choose**:
+
+- DeepSeek / GLM / open-source harnesses → `taste` (Guardrail): the fixed six-step process; slower but harder to get wrong.
+- Native Claude / GPT / Gemini → `taste-muse` (Muse): conditional lookup that preserves native creativity.
+- Both can coexist: `/taste` for the guardrail, `/taste-muse` for inspiration, neither overwriting the other.
+
+> Put differently: **the guardrail governs "must not look bad"; the palette governs "how to look better."** One is a floor, the other a ceiling — the mistake is using either in the wrong situation.
+
+---
+
+## 8. The boundaries of this method (stated honestly)
 
 | It **can** | It **cannot** |
 |---|---|
@@ -167,7 +188,7 @@ Meanwhile [`../../demos/_src/qa_layout.py`](../../demos/_src/qa_layout.py) block
 
 ---
 
-## 8. How to take part in evolving the method
+## 9. How to take part in evolving the method
 
 The methodology is not fixed. The most effective contribution is **writing back real results**:
 

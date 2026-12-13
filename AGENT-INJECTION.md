@@ -42,12 +42,29 @@
 
 ---
 
+## 轻量按需版注入片段（`/taste` 显式召唤优先 · 抗长上下文遗忘）
+
+> 长上下文或旗舰模型（Claude / GPT / Gemini）推荐用这一版**替代**上面的强触发版：全局规则只留入口，靠 `/taste` / `/taste-muse` 显式召唤——既不因注意力稀释而遗忘，也不误伤日常 UI 改动。
+
+```markdown
+## 🎨 美学大脑（Taste Seed System · 轻量按需版）
+
+- **默认不拦截**：常规 UI 微调、已有设计规范或参考图的项目，直接按原生审美做。
+- **显式召唤优先**：用户输入 `/taste`、点名美学大脑 / 艺术流派，或做需要高辨识度美学的海报 / 长图 / PPT / 落地页 / 生图提示词时，先查种子库再动手；想走灵感发散用 `/taste-muse`。
+- **决策流程（被召唤时）**：情绪定位 → 四层路由（`references/moods/` → `references/code-genes/` → `references/chapters/`）选 1 主 + 1 辅基因 → 按媒介翻译成具体参数 → 一句话自检 → 交付后记风味日志。
+- **种子库落点**：agent 自己的 skill 内部（`<skill 根>/taste/references/` 或 `<skill 根>/taste-muse/references/`），引用一律相对 skill 根；禁止放进 workspace（会被自动清理搬走）。
+- **红线不变**：禁止「AI 味默认审美」（通用卡片 / 蓝紫渐变）；种子库按需查询、禁止全文注入。
+```
+
+---
+
 ## 部署说明
 
 | 智能体类型 | 接入方式 |
 |-----------|---------|
 | Claude Code | 走 skill 方案：[`deploy/claude-code.md`](deploy/claude-code.md) 一键脚本装 `~/.claude/skills/taste/references/` + CLAUDE.md 薄注入 |
 | Antigravity（强模型按需版） | 走独立本地插件方案：[`deploy/antigravity.md`](deploy/antigravity.md) 一键脚本装 `~/.gemini/config/plugins/taste-muse/`，零全局注入，默认保留 Gemini 原生创造力、条件化按需查阅种子库 |
+| Claude Code / Codex / OpenClaw 等（旗舰模型 · Muse 灵感版，跨宿主） | 走跨宿主通用安装脚本：`bash deploy/install-muse-skill.sh --target <skill-root>` 装进 `<skill-root>/taste-muse/`，与 `taste/` 物理并存、零全局规则修改；选型与落点见 [`deploy/claude-code.md`](deploy/claude-code.md) 与 [`deploy/generic-agents.md`](deploy/generic-agents.md) 的「按模型选模式」 |
 | OpenClaw 等 workspace 型（有 AGENTS.md/SOUL.md 机制 + `skills/` 目录） | 种子库装进 `<workspace>/skills/taste/references/`（`cp -R references/. <workspace>/skills/taste/references/`），决策层 `TASTE.md` 与 skill 文件一并放 `<workspace>/skills/taste/`；上述提示词并入 AGENTS.md 或 SOUL.md。详见 [`deploy/openclaw.md`](deploy/openclaw.md) |
 | Codex / 其他有 skill 机制的 agent | 种子库装进该 agent 的 skill 目录（如 `~/.codex/skills/taste/references/`），薄注入片段贴进全局规则文件。详见 [`deploy/generic-agents.md`](deploy/generic-agents.md) 情形 A |
 | pi / workbuddy / codebuddy / Trae / Qoder / hermas（无 skill 机制，只有全局规则文件） | clone 本仓库到主目录固定路径（如 `~/agent-taste-seed-system/`，**不得位于任何 workspace 内**），用 clone 绝对路径引用种子库；薄注入片段贴进全局规则文件。详见 [`deploy/generic-agents.md`](deploy/generic-agents.md) 情形 A |

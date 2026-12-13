@@ -6,6 +6,18 @@
 > 原因：许多 OpenClaw 宿主配置了 **workspace 自动清理**，会把 workspace 内的文件转移到 archive 类路径或直接删除。种子库一旦落在 workspace 普通目录里，被清理后注入提示词里写死的路径就会**永久失效且无任何报错**——龙虾每次都"查库"，每次都查不到，退化成 AI 味默认审美。
 > 放进 `skills/` 内部的理由：`skills/` 的语义是「这个 agent 的能力集合」，清理策略针对的是人格工作区，不会动能力目录。**按语义分层，而不是按目录是否写保护分层。**
 
+## 按模型选模式：Guardrail 护栏版 vs Muse 灵感版
+
+- **Claude / GPT / Gemini 等旗舰模型**：在 `taste` 之外再装一套 `taste-muse`（Muse 灵感版），日常走原生审美，需要灵感发散 / 初稿破局时用 `/taste-muse` 显式召唤。
+- **DeepSeek / GLM 等中小模型**：只装 `taste`（Guardrail 护栏版），用 6 步流程保下限。
+
+```bash
+# 装进 OpenClaw 的 skill 目录 → <workspace>/skills/taste-muse/（与 taste/ 并存）
+bash ~/agent-taste-seed-system/deploy/install-muse-skill.sh --target "<workspace>/skills"
+```
+
+脚本只写 `taste-muse/`，不碰 `<workspace>/skills/taste/`，也不修改 `AGENTS.md` / `SOUL.md`。
+
 ## 步骤
 
 1. **放文件**（容器内可读路径，按你的挂载结构调整）。以下命令**在本仓库根目录执行**：
@@ -46,7 +58,7 @@ cp -R references/. "$WS/skills/taste/references/"
 
 > **引用形式**：skill 内一切引用**相对 skill 根**（`references/art-seeds.md`、`references/moods/01-…`）。不要写 `<workspace>/taste/...` 这类 workspace 相对路径。
 
-2. **注入提示词**：把 [`AGENT-INJECTION.md`](../AGENT-INJECTION.md) 里的注入提示词整段并入 workspace 的 `AGENTS.md` 或 `SOUL.md`（人格层规则）。注入片段里提到的种子库路径写成 **skill 内部相对路径** `skills/taste/references/art-seeds.md`（相对 workspace 根）——因为人格文件本身在 workspace 根，这是它唯一能写对的形式。
+2. **注入提示词**：把 [`AGENT-INJECTION.md`](../AGENT-INJECTION.md) 里的注入提示词整段并入 workspace 的 `AGENTS.md` 或 `SOUL.md`（人格层规则）。注入片段里提到的种子库路径写成 **skill 内部相对路径** `skills/taste/references/art-seeds.md`（相对 workspace 根）——因为人格文件本身在 workspace 根，这是它唯一能写对的形式。**长上下文与旗舰模型推荐改用 `/taste` / `/taste-muse` 显式召唤**，人格层只留触发入口与落点。
 
 3. **重启/热载** workspace，验证：对龙虾说「画一张 XX 海报」，看它是否先报情绪关键词再动手。
 

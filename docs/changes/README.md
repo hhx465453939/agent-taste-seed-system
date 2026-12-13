@@ -20,3 +20,4 @@
 | 档案 | 主题 |
 |---|---|
 | `CHG-20261013-seed-internal-path/` | 种子库落点从 agent workspace 收敛到 skill 内部，隔离 workspace 自动清理 |
+| `CHG-20261213-dual-mode-command-first/` | 确立 Guardrail/Muse 双模式分层与 `/命令` 显式召唤优先，新增跨宿主 Muse 模板与安装脚本，修复 `install-claude-skill.sh` 风味日志备份 |

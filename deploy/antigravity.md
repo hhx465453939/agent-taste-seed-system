@@ -6,6 +6,17 @@
 
 ---
 
+## 与通用 `deploy/muse/` 的分工（先确认你没装错）
+
+| 场景 | 走哪条 | 为什么 |
+|---|---|---|
+| Antigravity / Gemini 原生宿主 | [`deploy/install-antigravity-plugin.sh`](install-antigravity-plugin.sh) | Antigravity 原生插件能隔离共享联接（很多环境把 `~/.gemini/config/skills` 联接到 `~/.claude/skills`），装进独立插件目录才不会和 Claude Code 的 `taste` 互相干扰 |
+| Claude Code / Codex / OpenClaw / 通用 agent（旗舰模型） | [`deploy/install-muse-skill.sh`](install-muse-skill.sh) `--target <skill-root>` | 跨宿主通用模板，装进该 agent 自己的 skill 目录即可，不依赖 Antigravity 的插件结构 |
+
+两者共用同一套 `references/` 四层种子库与 `profiles/taste.json`，差别只在**宿主落点与解绑规则**：Antigravity 版带 `plugin.json` + 3 行 `rules/AGENTS.md`；通用版只装 skill 本体，不碰任何全局规则文件。
+
+---
+
 ## 为什么 Antigravity 要用独立插件版（而不是复用 `taste`）
 
 1. **降低约束、解放上限**：默认直接走模型原生审美与现代交互直觉；不再强制「先报情绪再动笔」「颜色 ≤4」「单圆角」「必写风味日志」，只在以下 4 类场景按需翻库：
